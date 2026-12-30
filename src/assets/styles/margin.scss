@@ -1,0 +1,29 @@
+/* margin */
+/* 0 - 40 的偶数 如：m0 m20 m200 */
+@for $i from 0 through 40 {
+	@if $i % 2 == 0 or $i == 0 {
+		.m#{$i} { margin: #{$i}rpx; }
+		.ml#{$i} { margin-left: #{$i}rpx; }
+		.mr#{$i} { margin-right: #{$i}rpx; }
+		.mt#{$i} { margin-top: #{$i}rpx; }
+		.mb#{$i} { margin-bottom: #{$i}rpx; }
+		.mtb#{$i} { margin-top: #{$i}rpx; margin-bottom: #{$i}rpx; }
+		.mlr#{$i} { margin-left: #{$i}rpx; margin-right: #{$i}rpx; }
+	}
+}
+
+@media screen and (orientation: landscape) {
+	/* margin */
+	/* 0 - 40 的偶数 如：m0 m20 m200 */
+	@for $i from 0 through 40 {
+		@if $i % 2 == 0 or $i == 0 {
+			.m#{$i} { margin: calc(#{$i}px / 2); }
+			.ml#{$i} { margin-left: calc(#{$i}px / 2); }
+			.mr#{$i} { margin-right: calc(#{$i}px / 2); }
+			.mt#{$i} { margin-top: calc(#{$i}px / 2); }
+			.mb#{$i} { margin-bottom: calc(#{$i}px / 2); }
+			.mtb#{$i} { margin-top: calc(#{$i}px / 2); margin-bottom: calc(#{$i}px / 2); }
+			.mlr#{$i} { margin-left: calc(#{$i}px / 2); margin-right: calc(#{$i}px / 2); }
+		}
+	}
+}

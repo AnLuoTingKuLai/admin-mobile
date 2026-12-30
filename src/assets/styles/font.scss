@@ -1,0 +1,32 @@
+/* font-size */
+/* 6 - 70 的偶数 如：fs6 fs8 fs10 */
+@for $i from 6 through 70 {
+  @if $i % 2 == 0 {
+    .fs#{$i} { font-size: #{$i}rpx; }
+  }
+}
+
+
+@media screen and (orientation: landscape) {
+  /* font-size */
+  /* 6 - 70 的偶数 如：fs6 fs8 fs10 */
+  @for $i from 6 through 70 {
+    @if $i % 2 == 0 {
+      .fs#{$i} { font-size: calc(#{$i}px / 2); }
+    }
+  }
+}
+
+/* font-weight */
+.tc {
+  text-align: center;
+}
+.tl {
+  text-align: left;
+}
+.tr {
+  text-align: right;
+}
+.fb {
+  font-weight: 500;
+}

@@ -1,0 +1,7 @@
+/* font-size */
+/* 6 - 70 的偶数 如：fs6 fs8 fs10 */
+@for $i from 6 through 70 {
+  @if $i % 2 == 0 {
+    .lh#{$i} { line-height: #{$i}rpx; }
+  }
+}

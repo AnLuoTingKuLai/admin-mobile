@@ -1,0 +1,90 @@
+{
+	"pages": [ //pages数组中第一项表示应用启动页，参考：https://uniapp.dcloud.io/collocation/pages
+   {
+      "path": "pages/home/homePage",
+      "style": {
+        "navigationBarTitleText": "首页"
+      }
+    },
+    {
+      "path": "pages/my/myPage",
+      "style": {
+        "navigationBarTitleText": "我的"
+      }
+    }
+	],
+	"subPackages": [
+    {
+      "root": "packageCommon",
+      "pages": [
+        {
+          "path": "pages/login/loginPage",
+          "style": {
+            "navigationBarTitleText": "登录"
+          }
+        },
+         {
+          "path": "pages/agreementPage/index",
+          "style": {
+            "navigationBarTitleText": "协议"
+          }
+        },
+        {
+          "path": "pages/mapPage/index",
+          "style": {
+            "navigationBarTitleText": "地图"
+          }
+        },
+        {
+          "path": "pages/chooseCity/chooseCityPage",
+          "style": {
+            "navigationBarTitleText": "城市选择",
+            "mp-alipay": {
+              "titleBarColor": "#ffffff"
+            }
+          }
+        }
+      ]
+    }
+	],
+  "preloadRule": {
+    "pages/home/homePage": {
+      "network": "all",
+      "packages": ["packageCommon"]
+    }
+  },
+
+	"easycom": {
+		"custom": {
+			// uni-ui 规则如下配置
+			"^uni-(.*)": "@dcloudio/uni-ui/lib/uni-$1/uni-$1.vue",
+			"^(?!z-paging-refresh|z-paging-load-more)z-paging(.*)": "z-paging/components/z-paging$1/z-paging$1.vue",
+			"^ad-(.*)": "@/components/common/ad-$1/ad-$1.vue"
+		}
+	},
+	"globalStyle": {
+    "navigationStyle": "custom",
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "影城H5",
+		"navigationBarBackgroundColor": "#ffffff",
+		"backgroundColor": "#F8F8F8",
+		"rpxCalcMaxDeviceWidth": 500
+	},
+  "tabBar": {
+		"custom": true,
+    "height": "0",
+    "backgroundColor": "#ffffff",
+		"list": [
+      {
+				"text": "首页",
+				"pagePath": "pages/home/homePage",
+				"visible": false
+			},
+			{
+				"text": "我的",
+				"pagePath": "pages/my/myPage",
+				"visible": false
+			}
+    ]
+	}
+}

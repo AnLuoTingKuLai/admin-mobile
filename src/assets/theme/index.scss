@@ -1,0 +1,156 @@
+
+
+
+$theme-bg1-color: #fff;
+$theme-bg2-color: #ADFF71;
+$theme-bg3-color: #F3F5F7;
+
+
+
+$theme-title-color: #000;
+$theme-text-color: #888;
+$theme-text2-color: #666;
+$theme-text3-color: #333;
+$theme-text4-color: #06C88B;
+$theme-text5-color: #FF420F ;
+$theme-text6-color: #000;
+$theme-text7-color: #fff;
+$theme-text8-color: #FFAF00;
+
+
+$theme-bg-color: #000;
+// $theme-bg2-color: #fff;
+
+
+$theme-btn1-color: #fff;
+$theme-btn1-bg-color: #fff;
+$theme-btn1-active-color: #000;
+$theme-btn1-bg-active-color: rgba(173, 255, 113, 1);
+
+
+$theme-btn2-color: rgba(0, 0, 0, 1);
+$theme-btn2-bg-color: rgba(253, 242, 38, 1);
+$theme-btn3-color: rgba(0, 0, 0, 1);
+$theme-btn3-bg-color: rgba(196, 255, 205, 1);
+$theme-btn4-color: rgba(255, 255, 255, 1);
+$theme-btn4-bg-color: rgba(210, 210, 210, 1);
+
+$theme-btn5-color:  rgba(196, 255, 205, 1);
+$theme-btn5-bg-color:  #000;
+
+$theme-btn6-color:  #fff;
+$theme-btn6-bg-color:  #000;
+
+
+$theme-btn7-color:  #3e3232;
+$theme-btn7-bg-color:  #fff;
+
+$theme-btn8-color:  #000;
+$theme-btn8-bg-color:  #fff;
+
+$theme-competitionHome-bg:  rgba(8, 13, 16, 1);
+$theme-competitionHome-btn1-color: rgba(171, 161, 148, 1);
+$theme-competitionHome-btn1-active-color: rgba(116, 55, 57, 1);
+
+
+
+
+
+.mq-custom-page-bottom {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 20rpx 16rpx;
+  padding-bottom:  var(--safe-area-inset-bottom, 20rpx);
+  border: 2px solid #EEEEEE;
+  border-radius: 36rpx 36rpx 0rpx 0rpx;
+  justify-content: space-between;
+  background: #ffffff;
+}
+
+
+
+// 定义一个按钮样式的 mixin
+.mq-custom-button {
+  $btn-styles: (
+    btnStyle1: (bg-color: $theme-btn1-bg-color, color: $theme-btn1-color,),
+    btnStyle2: (bg-color: $theme-btn2-bg-color, color: $theme-btn2-color,),
+    btnStyle3: (bg-color: $theme-btn3-bg-color, color: $theme-btn3-color,),
+    btnStyle4: (bg-color: $theme-btn4-bg-color, color: $theme-btn4-color,),
+    btnStyle5: (bg-color: $theme-btn5-bg-color, color: $theme-btn5-color, disabled-color: #fff),
+    btnStyle6: (bg-color: $theme-btn6-bg-color, color: $theme-btn6-color,),
+    btnStyle7: (bg-color: $theme-btn7-bg-color, color: $theme-btn7-color,),
+    btnStyle8: (bg-color: $theme-btn8-bg-color, color: $theme-btn8-color, border: 2rpx solid $theme-btn8-color),
+  );
+
+  $paddingTBsize: 10rpx;
+  $fontSize: 24rpx;
+
+  padding: $paddingTBsize 16rpx;
+  border-radius: 20rpx;
+  background-color: $theme-btn1-bg-color;
+  font-weight: 500;
+  font-size: $fontSize;
+  box-sizing: border-box;
+  text-align: center;
+
+  height: calc($paddingTBsize + $paddingTBsize + $fontSize );
+  line-height: $fontSize;
+  // 定义按钮大小的属性
+  $btn-sizes: (
+    maxBigBtn: (font-size: 32rpx, padding: 32rpx , border-radius: 46rpx),
+    bigBtn: (font-size: 28rpx, padding: 16rpx 32rpx, border-radius: 30rpx),
+    mediumBtn: (font-size: 26rpx, padding: 18rpx, border-radius: 30rpx),
+    smallBtn: (font-size: 24rpx, padding: 10rpx 16rpx),
+    miniBtn: (font-size: 20rpx, padding: 10rpx 16rpx)
+  );
+
+  // 使用 @each 循环遍历每种按钮大小
+  @each $btn-size, $properties in $btn-sizes {
+    &.#{$btn-size} {
+      // 设置 font-size、padding 和 border-radius
+      font-size: map-get($properties, font-size);
+      padding: map-get($properties, padding);
+      border-radius: map-get($properties, border-radius);
+      // 计算按钮高度 = font-size + padding-top + padding-bottom
+      $padding-top: nth(map-get($properties, padding), 1);
+      $padding-bottom: nth(map-get($properties, padding), 1);
+      // 计算按钮高度并设置
+      height: calc(map-get($properties, font-size) + #{$padding-top} + #{$padding-bottom});
+      line-height: calc(map-get($properties, font-size));
+    }
+  }
+
+  // 循环遍历数组，生成对应的 背景颜色
+  @each $btn-style, $colors in $btn-styles {
+    &.#{$btn-style} {
+      background-color: map-get($colors, bg-color);
+      color: map-get($colors, color);
+      border: map-get($colors, border);;
+     &.disabled {
+      opacity: .5;
+      color: if(map-has-key($colors, disabled-color), map-get($colors, disabled-color), map-get($colors, color));
+    }
+    }
+  }
+  &.b1 {
+    border: 1px solid
+  }
+  &:hover {
+    cursor: pointer;
+  }
+  &.active {
+    color: $theme-btn1-active-color;
+    background-color: $theme-btn1-bg-active-color;
+  }
+}
+
+
+.mq-theme-h2 {
+  font-weight: bold;
+  font-size: 28rpx;
+  color: #000000;
+}
+.text4-color{
+  color: $theme-text4-color;
+}

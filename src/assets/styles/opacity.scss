@@ -1,0 +1,7 @@
+/* opacity */
+/* 0 - 9 */
+@for $i from 0 through 9 {
+	.op#{$i} {
+		opacity: 0.1 * $i;
+	}
+}

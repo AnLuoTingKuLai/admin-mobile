@@ -1,0 +1,98 @@
+@use 'padding.scss';
+@use 'margin.scss';
+@use 'width.scss';
+@use 'font.scss';
+@use 'opacity.scss';
+@use 'line-height';
+// 文本溢出隐藏
+.ell {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.ell1 {
+  word-break: break-all;
+  word-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ell2 {
+  word-break: break-all;
+  word-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ell3 {
+  word-break: break-all;
+  word-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pre-wrap {
+  white-space: pre-wrap;
+}
+
+.mq-border-bottom, .mq-border-left, .mq-border-right, .mq-border-top-bottom, .mq-border-top, .mq-border {
+  position: relative;
+  &:after {
+    content: " ";
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+    box-sizing: border-box;
+    -webkit-transform-origin: 0 0;
+    transform-origin: 0 0;
+    width: 199.8%;
+    height: 199.7%;
+    -webkit-transform: scale(0.5, 0.5);
+    transform: scale(0.5, 0.5);
+    border: 0 solid #e4e7ed;
+    z-index: 2;
+  }
+}
+.mq-border-bottom {
+  &:after {
+    border-bottom-width: 1px;
+  }
+}
+.mq-border-left {
+  &:after {
+    border-left-width: 1px;
+  }
+}
+.mq-border-right {
+  &:after {
+    border-right-width: 1px;
+  }
+}
+.mq-border-top-bottom {
+  &:after {
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+  }
+}
+.mq-border-top {
+  &:after {
+    border-top-width: 1px;
+  }
+}
+.mq-border {
+  &:after {
+    border-width: 1px;
+  }
+}
+
+
+
+
